@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <link rel="stylesheet" href="/css/Auth.css">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>MyStudent Portal</h2>
+
+    </div>
+
+
+    <div class="container">
+
+        <h2>Student Registration</h2>
+
+        <p class="subtitle">
+            Create your student account
+        </p>
+
+
+        <form action="/register" method="POST">
+
+            <input
+                type="text"
+                name="fullname"
+                placeholder="Full Name"
+                required
+            >
+
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+            >
+
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Phone Number"
+            >
+
+
+            <select name="course" required>
+
+                <option value="">Select Course</option>
+
+                <option value="Fullstack Web Development">
+                    Fullstack Web Development
+                </option>
+
+                <option value="Mobile App Development">
+                    Mobile App Development
+                </option>
+
+                <option value="Java Programming">
+                    Java Programming
+                </option>
+
+                <option value="Python Programming">
+                    Python Programming
+                </option>
+
+            </select>
+
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create Password"
+                minlength="8"
+                required
+            >
+
+
+            
+
+
+            <button class="submit-btn" type="submit">
+
+                Register Now
+
+            </button>
+
+        </form>
+
+
+        <p class="link">
+
+            Already have an account?
+
+            <a href="/login">Login Here</a>
+
+        </p>
+
+    </div>
+
+</body>
+
+</html>

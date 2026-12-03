@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login</title>
+
+    <link rel="stylesheet" href="/css/Auth.css">
+
+</head>
+
+<body>
+
+    <a href="/gallery">view Gallery</a>
+
+    <div class="navbar">
+
+        <h2>MyStudent Portal</h2>
+
+    </div>
+
+
+    <div class="container">
+
+        <h2>Student Login</h2>
+
+        <p class="subtitle">
+            Welcome back! Login to continue
+        </p>
+
+
+        <form action="/login" method="POST">
+
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+            >
+
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+
+
+            <div class="message">
+                <%= message %>
+            </div>
+
+
+            <button class="submit-btn" type="submit">
+
+                Login
+
+            </button>
+
+
+        </form>
+
+
+        <p class="link">
+
+            Don't have an account?
+
+            <a href="/profile">view Profile</a>
+
+        </p>
+
+    </div>
+
+    <br><br>
+
+
+</body>
+
+</html>

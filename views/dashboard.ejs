@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="/css/Dashboard.css">
+
+</head>
+
+<body>
+
+<%
+
+    const studentID = "STU-" + String(student.id).padStart(4, "0");
+
+    const initial = student.fullname.charAt(0).toUpperCase();
+
+    const registrationDate = student.created_at
+        ? new Date(student.created_at).toLocaleDateString()
+        : "Not available";
+
+%>
+
+
+<div class="student-dashboard">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">M</div>
+
+            <div>
+
+                <h2>MyStudent</h2>
+
+                <span>STUDENT PORTAL</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-profile">
+
+            <div class="avatar">
+                <%= initial %>
+            </div>
+
+            <h3><%= student.fullname %></h3>
+
+            <p>Registered Student</p>
+
+        </div>
+
+
+        <div class="nav-title">
+            MENU
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="active">
+                ▦ Dashboard
+            </a>
+
+            <a href="#profile">
+                👤 My Profile
+            </a>
+
+            <a href="#course">
+                📚 My Course
+            </a>
+
+            <a href="#information">
+                📋 Registration
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <p>Need assistance?</p>
+
+            <small>
+                Contact your training administrator.
+            </small>
+
+            <a href="/logout" class="logout-btn">
+                ⇥ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h2>Dashboard</h2>
+
+                <p>Manage your student account</p>
+
+            </div>
+
+
+            <div class="header-profile">
+
+                <div class="small-avatar">
+                    <%= initial %>
+                </div>
+
+                <div>
+
+                    <strong><%= student.fullname %></strong>
+
+                    <small>Student Account</small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome-banner" id="overview">
+
+            <div class="welcome-text">
+
+                <span>WELCOME TO YOUR STUDENT PORTAL</span>
+
+                <h1>Hello, <%= student.fullname %>!</h1>
+
+                <p>
+                    Your learning journey starts here.
+                    Manage your profile and view your course
+                    registration details from your dashboard.
+                </p>
+
+            </div>
+
+            <div class="welcome-art">
+                🎓
+            </div>
+
+        </section>
+
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-blue">
+                    👤
+                </div>
+
+                <div>
+
+                    <p>Student ID</p>
+
+                    <h3><%= studentID %></h3>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-green">
+                    📚
+                </div>
+
+                <div>
+
+                    <p>Registered Course</p>
+
+                    <h3>1 Course</h3>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-orange">
+                    ✓
+                </div>
+
+                <div>
+
+                    <p>Account Status</p>
+
+                    <h3 class="active-status">Active</h3>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- PROFILE AND COURSE -->
+
+        <section class="content-grid">
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="dashboard-card" id="profile">
+
+                <div class="card-header">
+
+                    <h3>Personal Information</h3>
+
+                    <span>MY PROFILE</span>
+
+                </div>
+
+
+                <div class="profile-center">
+
+                    <div class="profile-avatar">
+                        <%= initial %>
+                    </div>
+
+                    <h2><%= student.fullname %></h2>
+
+                    <p>Registered Student</p>
+
+                </div>
+
+
+                <div class="information-list">
+
+                    <div>
+
+                        <span>Student ID</span>
+
+                        <strong><%= studentID %></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Full Name</span>
+
+                        <strong><%= student.fullname %></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Email Address</span>
+
+                        <strong><%= student.email %></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Phone Number</span>
+
+                        <strong>
+                            <%= student.phone || "Not provided" %>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COURSE INFORMATION -->
+
+            <div class="dashboard-card" id="course">
+
+                <div class="card-header">
+
+                    <h3>My Course</h3>
+
+                    <span>COURSE DETAILS</span>
+
+                </div>
+
+
+                <div class="course-illustration">
+                    📖
+                </div>
+
+
+                <p class="course-caption">
+                    YOUR REGISTERED PROGRAM
+                </p>
+
+
+                <h2 class="course-name">
+
+                    <%= student.course || "No course selected" %>
+
+                </h2>
+
+
+                <div class="course-divider"></div>
+
+
+                <div class="course-information">
+
+                    <div>
+
+                        <span>Registration Status</span>
+
+                        <strong class="active-status">
+                            Registered
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Registration Date</span>
+
+                        <strong><%= registrationDate %></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Student Number</span>
+
+                        <strong><%= studentID %></strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- REGISTRATION SUMMARY -->
+
+        <section class="dashboard-card registration-card"
+            id="information">
+
+
+            <div class="card-header">
+
+                <h3>Registration Summary</h3>
+
+                <span>ACCOUNT OVERVIEW</span>
+
+            </div>
+
+
+            <div class="summary-grid">
+
+
+                <div>
+
+                    <span>Registration</span>
+
+                    <strong>Completed</strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Email</span>
+
+                    <strong><%= student.email %></strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Account</span>
+
+                    <strong class="active-status">
+                        Active
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+                © <%= new Date().getFullYear() %>
+                MyStudent Portal. All Rights Reserved.
+            </p>
+
+            <p>
+                Empowering Students Through Education.
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
